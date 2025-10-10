@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="'Rota: ' + ${viagem.origem} + ' → ' + ${viagem.destino} + ' - Travel Planner'">Rota - Travel Planner</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            background-color: #f8f9fa;
+        }
+        #map {
+            height: 500px;
+            width: 100%;
+        }
+        .list-group-item.active {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+        .parada-card {
+            border-left: 4px solid #007bff;
+        }
+        .parada-card.posto {
+            border-left-color: #28a745;
+        }
+        .parada-card.hotel {
+            border-left-color: #dc3545;
+        }
+        .parada-card.restaurante {
+            border-left-color: #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-geo-alt"></i> Travel Planner
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">
+                            <i class="bi bi-house"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/viagens">
+                            <i class="bi bi-list"></i> Minhas Viagens
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 sidebar">
+                <div class="p-3">
+                    <h6 class="text-muted">VIAGEM ATUAL</h6>
+                    <h5 th:text="${viagem.origem + ' → ' + viagem.destino}">São Paulo → Fortaleza</h5>
+                    <span class="badge bg-secondary" th:text="${viagem.status}">PLANEJAMENTO</span>
+                    
+                    <hr>
+                    
+                    <div class="list-group list-group-flush">
+                        <a th:href="@{'/viagem/' + ${viagem.id}}" 
+                           class="list-group-item list-group-item-action">
+                            <i class="bi bi-info-circle"></i> Detalhes
+                        </a>
+                        <a th:href="@{'/viagem/' + ${viagem.id} + '/rota'}" 
+                           class="list-group-item list-group-item-action active">
+                            <i class="bi bi-map"></i> Rota e Mapa
+                        </a>
+                        <a th:href="@{'/viagem/' + ${viagem.id} + '/checklist'}" 
+                           class="list-group-item list-group-item-action">
+                            <i class="bi bi-check2-square"></i> Checklist
+                        </a>
+                        <a th:href="@{'/viagem/' + ${viagem.id} + '/diario'}" 
+                           class="list-group-item list-group-item-action">
+                            <i class="bi bi-journal-text"></i> Diário de Bordo
+                        </a>
+                        <a th:href="@{'/viagem/' + ${viagem.id} + '/custos'}" 
+                           class="list-group-item list-group-item-action">
+                            <i class="bi bi-currency-dollar"></i> Custos
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9">
+                <div class="p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2>
+                            <i class="bi bi-map"></i> Rota da Viagem
+                        </h2>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#adicionarParadaModal">
+                            <i class="bi bi-plus-circle"></i> Adicionar Parada
+                        </button>
+                    </div>
+
+                    <!-- Informações da Rota -->
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title" th:text="${viagem.distanciaKm != null ? #numbers.formatDecimal(viagem.distanciaKm, 0, 0) + ' km' : 'N/A'}">3.000 km</h5>
+                                    <p class="card-text text-muted">Distância Total</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title" th:text="${viagem.tempoEstimadoHoras != null ? #numbers.formatDecimal(viagem.tempoEstimadoHoras, 0, 1) + 'h' : 'N/A'}">37.5h</h5>
+                                    <p class="card-text text-muted">Tempo Estimado</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title" th:text="${viagem.custoEstimado != null ? #numbers.formatCurrency(viagem.custoEstimado) : 'N/A'}">R$ 1.500,00</h5>
+                                    <p class="card-text text-muted">Custo Estimado</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title" th:text="${paradas.size()}">5</h5>
+                                    <p class="card-text text-muted">Paradas Planejadas</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mapa -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="bi bi-geo-alt"></i> Mapa da Rota
+                            </h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <div id="map"></div>
+                        </div>
+                    </div>
+
+                    <!-- Lista de Paradas -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="bi bi-flag"></i> Paradas Planejadas
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div th:if="${paradas.isEmpty()}" class="text-center text-muted py-4">
+                                <i class="bi bi-flag display-4"></i>
+                                <p class="mt-2">Nenhuma parada planejada ainda.</p>
+                                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#adicionarParadaModal">
+                                    <i class="bi bi-plus-circle"></i> Adicionar Primeira Parada
+                                </button>
+                            </div>
+
+                            <div class="row" th:if="${!paradas.isEmpty()}">
+                                <div class="col-md-6 mb-3" th:each="parada : ${paradas}">
+                                    <div class="card parada-card" 
+                                         th:classappend="${parada.tipo.name().toLowerCase()}">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-start">
+                                                <div>
+                                                    <h6 class="card-title" th:text="${parada.nome}">Posto BR</h6>
+                                                    <p class="card-text text-muted small" th:text="${parada.endereco}">BR-101, km 250</p>
+                                                    <span class="badge" 
+                                                          th:classappend="${parada.tipo == T(com.travel.entity.Parada.TipoParada).POSTO_COMBUSTIVEL ? 'bg-success' : 
+                                                                          parada.tipo == T(com.travel.entity.Parada.TipoParada).HOTEL ? 'bg-danger' : 
+                                                                          parada.tipo == T(com.travel.entity.Parada.TipoParada).RESTAURANTE ? 'bg-warning' : 'bg-info'}"
+                                                          th:text="${parada.tipo.descricao}">Posto de Combustível</span>
+                                                </div>
+                                                <div class="dropdown">
+                                                    <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="dropdown">
+                                                        <i class="bi bi-three-dots-vertical"></i>
+                                                    </button>
+                                                    <ul class="dropdown-menu">
+                                                        <li><a class="dropdown-item" href="#"><i class="bi bi-pencil"></i> Editar</a></li>
+                                                        <li><a class="dropdown-item" href="#"><i class="bi bi-geo-alt"></i> Ver no Mapa</a></li>
+                                                        <li><hr class="dropdown-divider"></li>
+                                                        <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash"></i> Remover</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="mt-2" th:if="${parada.observacoes}">
+                                                <small class="text-muted" th:text="${parada.observacoes}">Observações da parada</small>
+                                            </div>
+                                            
+                                            <div class="mt-2" th:if="${parada.distanciaOrigemKm}">
+                                                <small class="text-info">
+                                                    <i class="bi bi-signpost"></i> 
+                                                    <span th:text="${#numbers.formatDecimal(parada.distanciaOrigemKm, 0, 0)}">500</span> km da origem
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Adicionar Parada -->
+    <div class="modal fade" id="adicionarParadaModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-plus-circle"></i> Adicionar Nova Parada
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formParada">
+                        <div class="mb-3">
+                            <label for="nomeParada" class="form-label">Nome da Parada</label>
+                            <input type="text" class="form-control" id="nomeParada" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="tipoParada" class="form-label">Tipo de Parada</label>
+                            <select class="form-select" id="tipoParada" required>
+                                <option value="">Selecione o tipo</option>
+                                <option value="POSTO_COMBUSTIVEL">Posto de Combustível</option>
+                                <option value="HOTEL">Hotel</option>
+                                <option value="RESTAURANTE">Restaurante</option>
+                                <option value="ATRACAO_TURISTICA">Atração Turística</option>
+                                <option value="DESCANSO">Descanso</option>
+                                <option value="OUTROS">Outros</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="enderecoParada" class="form-label">Endereço</label>
+                            <input type="text" class="form-control" id="enderecoParada">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="observacoesParada" class="form-label">Observações</label>
+                            <textarea class="form-control" id="observacoesParada" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="salvarParada()">
+                        <i class="bi bi-check-lg"></i> Adicionar Parada
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    
+    <script th:inline="javascript">
+        // Dados da viagem do servidor
+        var viagemData = {
+            origem: /*[[${viagem.origem}]]*/ 'São Paulo',
+            destino: /*[[${viagem.destino}]]*/ 'Fortaleza',
+            id: /*[[${viagem.id}]]*/ 1
+        };
+        
+        // Inicializar mapa
+        var map = L.map('map').setView([-15.77, -47.92], 5); // Centro do Brasil
+        
+        // Adicionar tiles do OpenStreetMap
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+        
+        // Adicionar marcadores de origem e destino
+        var origemIcon = L.divIcon({
+            html: '<i class="bi bi-geo-alt-fill" style="color: green; font-size: 24px;"></i>',
+            iconSize: [30, 30],
+            className: 'custom-div-icon'
+        });
+        
+        var destinoIcon = L.divIcon({
+            html: '<i class="bi bi-geo-alt-fill" style="color: red; font-size: 24px;"></i>',
+            iconSize: [30, 30],
+            className: 'custom-div-icon'
+        });
+        
+        // Coordenadas aproximadas de algumas cidades
+        var coordenadas = {
+            'são paulo': [-23.5505, -46.6333],
+            'rio de janeiro': [-22.9068, -43.1729],
+            'fortaleza': [-3.7172, -38.5433],
+            'brasília': [-15.7801, -47.9292],
+            'salvador': [-12.9714, -38.5014],
+            'belo horizonte': [-19.9167, -43.9345]
+        };
+        
+        function obterCoordenadas(cidade) {
+            var cidadeNorm = cidade.toLowerCase()
+                .replace('são paulo', 'são paulo')
+                .replace('rio de janeiro', 'rio de janeiro');
+            return coordenadas[cidadeNorm] || [-15.77, -47.92]; // Default centro do Brasil
+        }
+        
+        var coordOrigem = obterCoordenadas(viagemData.origem);
+        var coordDestino = obterCoordenadas(viagemData.destino);
+        
+        // Adicionar marcadores
+        L.marker(coordOrigem, {icon: origemIcon})
+            .addTo(map)
+            .bindPopup('<b>Origem:</b> ' + viagemData.origem);
+            
+        L.marker(coordDestino, {icon: destinoIcon})
+            .addTo(map)
+            .bindPopup('<b>Destino:</b> ' + viagemData.destino);
+        
+        // Desenhar linha da rota
+        L.polyline([coordOrigem, coordDestino], {
+            color: 'blue',
+            weight: 3,
+            opacity: 0.7
+        }).addTo(map);
+        
+        // Ajustar zoom para mostrar toda a rota
+        var group = new L.featureGroup([
+            L.marker(coordOrigem),
+            L.marker(coordDestino)
+        ]);
+        map.fitBounds(group.getBounds().pad(0.1));
+        
+        // Função para salvar nova parada
+        function salvarParada() {
+            var formData = {
+                viagem: { id: viagemData.id },
+                nome: document.getElementById('nomeParada').value,
+                tipo: document.getElementById('tipoParada').value,
+                endereco: document.getElementById('enderecoParada').value,
+                observacoes: document.getElementById('observacoesParada').value
+            };
+            
+            fetch('/api/paradas', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Fechar modal
+                var modal = bootstrap.Modal.getInstance(document.getElementById('adicionarParadaModal'));
+                modal.hide();
+                
+                // Recarregar página para mostrar nova parada
+                location.reload();
+            })
+            .catch(error => {
+                console.error('Erro ao salvar parada:', error);
+                alert('Erro ao salvar parada. Tente novamente.');
+            });
+        }
+    </script>
+</body>
+</html>
