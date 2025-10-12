@@ -1,0 +1,103 @@
+-- ==============================================
+-- TRAVEL PLANNER - DADOS INICIAIS DE EXEMPLO
+-- ==============================================
+
+-- Limpar dados existentes (ordem importante devido às foreign keys)
+DELETE FROM diario_bordo;
+DELETE FROM checklist_items;
+DELETE FROM abastecimentos;
+DELETE FROM paradas;
+DELETE FROM viagens;
+
+-- Resetar sequences (PostgreSQL)
+-- ALTER SEQUENCE viagens_id_seq RESTART WITH 1;
+-- ALTER SEQUENCE paradas_id_seq RESTART WITH 1;
+-- ALTER SEQUENCE abastecimentos_id_seq RESTART WITH 1;
+-- ALTER SEQUENCE checklist_items_id_seq RESTART WITH 1;
+-- ALTER SEQUENCE diario_bordo_id_seq RESTART WITH 1;
+
+-- ==============================================
+-- VIAGENS DE EXEMPLO
+-- ==============================================
+
+INSERT INTO viagens (origem, destino, distancia_km, consumo_medio, preco_combustivel, custo_estimado, tempo_estimado_horas, data_criacao, status) VALUES
+('São Paulo/SP', 'Fortaleza/CE', 3135.0, 12.0, 5.89, 1542.45, 39.2, '2024-01-15 10:30:00', 'PLANEJAMENTO'),
+('Rio de Janeiro/RJ', 'Salvador/BA', 1649.0, 10.5, 5.95, 932.71, 20.6, '2024-01-10 14:20:00', 'EM_ANDAMENTO'),
+('São Paulo/SP', 'Rio de Janeiro/RJ', 434.0, 13.5, 5.85, 188.17, 5.4, '2024-01-05 09:15:00', 'CONCLUIDA'),
+('Belo Horizonte/MG', 'Brasília/DF', 741.0, 11.8, 5.92, 371.64, 9.3, '2024-01-20 16:45:00', 'PLANEJAMENTO');
+
+-- ==============================================
+-- PARADAS DE EXEMPLO
+-- ==============================================
+
+-- Paradas para a viagem São Paulo -> Fortaleza (ID: 1)
+INSERT INTO paradas (viagem_id, nome, endereco, tipo, observacoes, ordem_parada, distancia_origem_km) VALUES
+(1, 'Posto Shell Aparecida', 'Via Dutra, km 150 - Aparecida/SP', 'POSTO_COMBUSTIVEL', 'Posto com loja de conveniência e restaurante', 1, 150.0),
+(1, 'Hotel Fazenda Vista Alegre', 'BR-116, km 320 - Governador Valadares/MG', 'HOTEL', 'Hotel fazenda com piscina, recomendado para descanso', 2, 650.0),
+(1, 'Restaurante Tempero Baiano', 'BR-101, km 180 - Salvador/BA', 'RESTAURANTE', 'Culinária típica baiana, especialidade em moqueca', 3, 1850.0),
+(1, 'Praia de Jericoacoara', 'Jijoca de Jericoacoara/CE', 'ATRACAO_TURISTICA', 'Parada para conhecer uma das praias mais bonitas do Brasil', 4, 2950.0);
+
+-- Paradas para a viagem Rio -> Salvador (ID: 2)
+INSERT INTO paradas (viagem_id, nome, endereco, tipo, observacoes, ordem_parada, distancia_origem_km, data_chegada) VALUES
+(2, 'Posto BR Campos', 'BR-101, km 280 - Campos dos Goytacazes/RJ', 'POSTO_COMBUSTIVEL', 'Primeiro abastecimento da viagem', 1, 280.0, '2024-01-11 10:30:00'),
+(2, 'Restaurante Capixaba', 'Centro de Vitória/ES', 'RESTAURANTE', 'Almoço com moqueca capixaba', 2, 580.0, '2024-01-11 13:45:00');
+
+-- Paradas para a viagem São Paulo -> Rio (ID: 3) - Viagem concluída
+INSERT INTO paradas (viagem_id, nome, endereco, tipo, observacoes, ordem_parada, distancia_origem_km, data_chegada, data_saida, tempo_permanencia_minutos) VALUES
+(3, 'Posto Ipiranga Queluz', 'Via Dutra, km 165 - Queluz/SP', 'POSTO_COMBUSTIVEL', 'Abastecimento e café da manhã', 1, 165.0, '2024-01-05 11:30:00', '2024-01-05 12:00:00', 30),
+(3, 'Restaurante Via Dutra', 'Via Dutra, km 250 - Resende/RJ', 'RESTAURANTE', 'Almoço durante a viagem', 2, 250.0, '2024-01-05 13:15:00', '2024-01-05 14:30:00', 75);
+
+-- ==============================================
+-- CHECKLIST DE EXEMPLO
+-- ==============================================
+
+-- Checklist para a viagem São Paulo -> Fortaleza (ID: 1)
+INSERT INTO checklist_items (viagem_id, descricao, categoria, prioridade, concluido, ordem_item, data_criacao) VALUES
+(1, 'CNH válida', 'DOCUMENTOS', 'CRITICA', true, 1, '2024-01-15 10:35:00'),
+(1, 'Documento do veículo', 'DOCUMENTOS', 'CRITICA', true, 2, '2024-01-15 10:35:00'),
+(1, 'Verificar óleo do motor', 'VEICULO', 'ALTA', true, 3, '2024-01-15 10:36:00'),
+(1, 'Verificar pressão dos pneus', 'VEICULO', 'ALTA', false, 4, '2024-01-15 10:36:00'),
+(1, 'Kit de primeiros socorros', 'EMERGENCIA', 'ALTA', false, 5, '2024-01-15 10:37:00'),
+(1, 'Roupas para 5 dias', 'BAGAGEM', 'MEDIA', false, 6, '2024-01-15 10:37:00'),
+(1, 'Carregador de celular', 'EQUIPAMENTOS', 'MEDIA', true, 7, '2024-01-15 10:38:00'),
+(1, 'Dinheiro em espécie', 'FINANCEIRO', 'ALTA', false, 8, '2024-01-15 10:38:00');
+
+-- Checklist para a viagem Rio -> Salvador (ID: 2)
+INSERT INTO checklist_items (viagem_id, descricao, categoria, prioridade, concluido, ordem_item, data_criacao, data_conclusao) VALUES
+(2, 'CNH válida', 'DOCUMENTOS', 'CRITICA', true, 1, '2024-01-10 14:25:00', '2024-01-10 14:25:00'),
+(2, 'Verificar freios', 'VEICULO', 'CRITICA', true, 2, '2024-01-10 14:26:00', '2024-01-10 16:30:00'),
+(2, 'Medicamentos pessoais', 'BAGAGEM', 'ALTA', true, 3, '2024-01-10 14:27:00', '2024-01-10 18:45:00');
+
+-- ==============================================
+-- ABASTECIMENTOS DE EXEMPLO
+-- ==============================================
+
+-- Abastecimentos para a viagem Rio -> Salvador (ID: 2) - Em andamento
+INSERT INTO abastecimentos (viagem_id, data_abastecimento, litros, valor_total, preco_por_litro, quilometragem_atual, local, tipo_combustivel) VALUES
+(2, '2024-01-11 10:35:00', 52.5, 312.38, 5.95, 125280.0, 'Posto BR Campos - Campos dos Goytacazes/RJ', 'GASOLINA');
+
+-- Abastecimentos para a viagem São Paulo -> Rio (ID: 3) - Concluída
+INSERT INTO abastecimentos (viagem_id, data_abastecimento, litros, valor_total, preco_por_litro, quilometragem_atual, quilometragem_anterior, distancia_percorrida, consumo_real, local, tipo_combustivel) VALUES
+(3, '2024-01-05 11:32:00', 45.0, 263.25, 5.85, 98165.0, 98000.0, 165.0, 3.67, 'Posto Ipiranga Queluz - Via Dutra, km 165', 'GASOLINA'),
+(3, '2024-01-05 15:45:00', 25.0, 146.25, 5.85, 98434.0, 98165.0, 269.0, 10.76, 'Auto Posto Cristo Redentor - Rio de Janeiro/RJ', 'GASOLINA');
+
+-- ==============================================
+-- DIÁRIO DE BORDO DE EXEMPLO
+-- ==============================================
+
+-- Registros para a viagem Rio -> Salvador (ID: 2) - Em andamento
+INSERT INTO diario_bordo (viagem_id, data_hora, cidade_atual, quilometragem, observacoes, condicao_clima, condicao_estrada, tipo_entrada) VALUES
+(2, '2024-01-11 08:00:00', 'Rio de Janeiro/RJ', 125000.0, 'Início da viagem. Tempo bom, trânsito normal na saída da cidade.', 'Ensolarado', 'Boa', 'MANUAL'),
+(2, '2024-01-11 10:40:00', 'Campos dos Goytacazes/RJ', 125280.0, 'Primeira parada para abastecimento. Estrada em boas condições.', 'Parcialmente nublado', 'Boa', 'MANUAL');
+
+-- Registros para a viagem São Paulo -> Rio (ID: 3) - Concluída
+INSERT INTO diario_bordo (viagem_id, data_hora, cidade_atual, quilometragem, observacoes, condicao_clima, condicao_estrada, velocidade_media, tipo_entrada) VALUES
+(3, '2024-01-05 09:30:00', 'São Paulo/SP', 98000.0, 'Saída de São Paulo. Trânsito intenso na Marginal Tietê.', 'Nublado', 'Regular', 35.0, 'MANUAL'),
+(3, '2024-01-05 11:35:00', 'Queluz/SP', 98165.0, 'Parada para abastecimento e café. Estrada livre.', 'Ensolarado', 'Boa', 85.0, 'MANUAL'),
+(3, '2024-01-05 13:20:00', 'Resende/RJ', 98250.0, 'Almoço no restaurante da estrada. Comida boa!', 'Ensolarado', 'Boa', 80.0, 'MANUAL'),
+(3, '2024-01-05 16:00:00', 'Rio de Janeiro/RJ', 98434.0, 'Chegada ao Rio. Trânsito pesado na entrada da cidade.', 'Ensolarado', 'Regular', 45.0, 'MANUAL');
+
+-- ==============================================
+-- COMMIT DAS TRANSAÇÕES
+-- ==============================================
+COMMIT;
