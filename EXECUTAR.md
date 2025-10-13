@@ -1,40 +1,47 @@
 # 🚀 GUIA RÁPIDO - EXECUTAR TRAVEL PLANNER
 
 ## ✅ Pré-requisitos
+
 - **Java 17 ou superior** (obrigatório)
 - **Windows 10/11** com PowerShell
 
 ## 📥 1. Instalar Java (se não tiver)
 
-### Opção A - Download Manual:
-1. Acesse: https://adoptium.net/temurin/releases/
+### Opção A - Download Manual
+
+1. Acesse: <https://adoptium.net/temurin/releases/>
 2. Baixe **OpenJDK 17 LTS** para Windows x64
 3. Execute o instalador (.msi)
 4. Reinicie o terminal/PowerShell
 
-### Opção B - Via Chocolatey (se tiver):
+### Opção B - Via Chocolatey (se tiver)
+
 ```powershell
 choco install openjdk17
 ```
 
-### Opção C - Via Winget:
+### Opção C - Via Winget
+
 ```powershell
 winget install EclipseAdoptium.Temurin.17.JDK
 ```
 
 ## 🏃‍♂️ 2. Executar a Aplicação
 
-### No PowerShell:
+### No PowerShell
+
 ```powershell
 .\run.ps1
 ```
 
-### No Prompt de Comando:
+### No Prompt de Comando
+
 ```batch
 run.bat
 ```
 
-### Manual (se os scripts não funcionarem):
+### Manual (se os scripts não funcionarem)
+
 ```batch
 # Compilar
 mvnw.cmd clean compile
@@ -47,10 +54,11 @@ mvnw.cmd spring-boot:run
 
 Quando aparecer a mensagem `"Started TravelPlannerApplication"`:
 
-- **Site principal**: http://localhost:8080
-- **Console H2 (banco)**: http://localhost:8080/h2-console
+- **Site principal**: <http://localhost:8080>
+- **Console H2 (banco)**: <http://localhost:8080/h2-console>
 
-### Configurações H2:
+### Configurações H2
+
 - **JDBC URL**: `jdbc:h2:mem:testdb`
 - **Username**: `sa`
 - **Password**: (deixar vazio)
@@ -70,26 +78,33 @@ Quando aparecer a mensagem `"Started TravelPlannerApplication"`:
 
 ## 🔧 6. Solução de Problemas
 
-### Java não encontrado:
-```
+### Java não encontrado
+
+xx```
 Erro: 'java' não é reconhecido...
-```
+`xx``
+
 **Solução**: Instalar Java conforme item 1
 
-### Porta 8080 ocupada:
-```
-Port 8080 was already in use
-```
+### Porta 8080 ocupada
+
+```Port 8080 was already in use
+
+
 **Solução**: Matar processo ou usar outra porta:
-```
-mvnw.cmd spring-boot:run -Dserver.port=8081
+
 ```
 
-### Problemas de compilação:
-```
+mvnw.cmd spring-boot:run -Dserver.port=8081
+
+`xx``
+
+### Problemas de compilação
+
+xx```
+
 mvnw.cmd clean
 mvnw.cmd compile
-```
 
 ## 📞 Suporte
 
@@ -98,4 +113,4 @@ mvnw.cmd compile
 - Internet disponível (para baixar dependências)
 
 ---
-🎯 **Objetivo**: Sistema funcionando em http://localhost:8080
+🎯 **Objetivo**: Sistema funcionando em <http://localhost:8080>
