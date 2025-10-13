@@ -1,0 +1,130 @@
+{
+  "info": {
+    "name": "Travel Planner - Feature Flags API",
+    "description": "Coleção de exemplos para testar as Feature Flags",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "1. Listar todas as features",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/features",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "features"]
+        }
+      }
+    },
+    {
+      "name": "2. Ver status das features",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/features/status",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "features", "status"]
+        }
+      }
+    },
+    {
+      "name": "3. Verificar feature específica",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/features/viagemModule",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "features", "viagemModule"]
+        }
+      }
+    },
+    {
+      "name": "4. Habilitar módulo de viagem",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/features/viagemModule/enable",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "features", "viagemModule", "enable"]
+        }
+      }
+    },
+    {
+      "name": "5. Desabilitar módulo de viagem",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/features/viagemModule/disable",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "features", "viagemModule", "disable"]
+        }
+      }
+    },
+    {
+      "name": "6. Atualizar feature via PUT",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"enabled\": true\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/features/dashboardCharts",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "features", "dashboardCharts"]
+        }
+      }
+    },
+    {
+      "name": "7. Habilitar features beta",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/features/betaFeatures/enable",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "features", "betaFeatures", "enable"]
+        }
+      }
+    },
+    {
+      "name": "8. Informações do sistema",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/features/info",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "features", "info"]
+        }
+      }
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 com\travel\entity\ChecklistItem$PrioridadeItem.class
 com\travel\entity\Parada$TipoParada.class
 com\travel\entity\DiarioDeBordo.class
+com\travel\config\FeatureFlagDemo.class
+com\travel\controller\FeatureFlagController.class
 com\travel\entity\Parada.class
 com\travel\entity\DiarioDeBordo$TipoEntrada.class
 com\travel\service\ViagemService.class
@@ -22,5 +24,7 @@ com\travel\service\RotaService.class
 com\travel\entity\Abastecimento$TipoCombustivel.class
 com\travel\service\ChecklistService.class
 com\travel\entity\Viagem$StatusViagem.class
+com\travel\service\FeatureFlagService.class
 com\travel\controller\ParadaController.class
 com\travel\repository\ParadaRepository.class
+com\travel\config\FeatureFlags.class

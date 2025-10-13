@@ -29,22 +29,39 @@ public class WebController {
     @Autowired
     private DiarioBordoService diarioBordoService;
     
+    @Autowired
+    private FeatureFlagService featureFlagService;
+    
     // Página inicial (Dashboard)
     @GetMapping("/")
     public String dashboard(Model model) {
-        // Estatísticas para o dashboard
-        List<Viagem> viagensRecentes = viagemService.listarPorStatus(StatusViagem.PLANEJAMENTO);
-        long viagensEmAndamento = viagemService.contarPorStatus(StatusViagem.EM_ANDAMENTO);
-        long viagensConcluidas = viagemService.contarPorStatus(StatusViagem.CONCLUIDA);
-        Double custoTotal = viagemService.calcularCustoTotalViagensCompletas();
+        // Verificar se dashboard está habilitado
+        if (!featureFlagService.isDashboardEnabled()) {
+            return "redirect:/viagens";
+        }
         
-        model.addAttribute("viagensRecentes", viagensRecentes);
-        model.addAttribute("viagensEmAndamento", viagensEmAndamento);
-        model.addAttribute("viagensConcluidas", viagensConcluidas);
-        model.addAttribute("custoTotal", custoTotal != null ? custoTotal : 0.0);
+        // Estatísticas para o dashboard (se habilitadas)
+        if (featureFlagService.isDashboardStatsEnabled()) {
+            List<Viagem> viagensRecentes = viagemService.listarPorStatus(StatusViagem.PLANEJAMENTO);
+            long viagensEmAndamento = viagemService.contarPorStatus(StatusViagem.EM_ANDAMENTO);
+            long viagensConcluidas = viagemService.contarPorStatus(StatusViagem.CONCLUIDA);
+            Double custoTotal = viagemService.calcularCustoTotalViagensCompletas();
+            
+            model.addAttribute("viagensRecentes", viagensRecentes);
+            model.addAttribute("viagensEmAndamento", viagensEmAndamento);
+            model.addAttribute("viagensConcluidas", viagensConcluidas);
+            model.addAttribute("custoTotal", custoTotal != null ? custoTotal : 0.0);
+        }
         
-        // Formulário para nova viagem
-        model.addAttribute("novaViagem", new Viagem());
+        // Adicionar flags para o template
+        model.addAttribute("showStats", featureFlagService.isDashboardStatsEnabled());
+        model.addAttribute("showCharts", featureFlagService.isDashboardChartsEnabled());
+        model.addAttribute("showMap", featureFlagService.isDashboardMapEnabled());
+        
+        // Formulário para nova viagem (se módulo de viagem estiver habilitado)
+        if (featureFlagService.isViagemEnabled()) {
+            model.addAttribute("novaViagem", new Viagem());
+        }
         
         return "dashboard";
     }
