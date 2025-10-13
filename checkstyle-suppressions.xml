@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!DOCTYPE suppressions PUBLIC
+     "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+     "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+
+<suppressions>
+    <!-- Suprimir verificações para classes geradas -->
+    <suppress checks=".*" files=".*[\\/]generated[\\/].*"/>
+    <suppress checks=".*" files=".*[\\/]target[\\/].*"/>
+    
+    <!-- Suprimir verificações específicas para testes -->
+    <suppress checks="MagicNumber" files=".*Test\.java"/>
+    <suppress checks="MethodLength" files=".*Test\.java"/>
+    
+    <!-- Suprimir verificações para entidades JPA -->
+    <suppress checks="DesignForExtension" files=".*entity[\\/].*\.java"/>
+    <suppress checks="FinalParameters" files=".*entity[\\/].*\.java"/>
+    
+    <!-- Suprimir verificações para DTOs -->
+    <suppress checks="VisibilityModifier" files=".*dto[\\/].*\.java"/>
+    
+    <!-- Suprimir verificações para configurações -->
+    <suppress checks="HideUtilityClassConstructor" files=".*Config\.java"/>
+    <suppress checks="HideUtilityClassConstructor" files=".*Configuration\.java"/>
+</suppressions>

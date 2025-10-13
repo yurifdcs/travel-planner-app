@@ -5,6 +5,7 @@ Sistema de controle de funcionalidades que permite habilitar/desabilitar recurso
 ## 📋 VISÃO GERAL
 
 As Feature Flags permitem:
+
 - ✅ **Controle granular** de funcionalidades
 - ✅ **Deploy seguro** de novas features
 - ✅ **Testes A/B** e experimentação
@@ -13,7 +14,7 @@ As Feature Flags permitem:
 
 ## 🏗️ ARQUITETURA
 
-### Componentes Principais:
+### Componentes Principais
 
 1. **`FeatureFlags.java`** - Classe de configuração com todas as flags
 2. **`FeatureFlagService.java`** - Service para lógica de negócio
@@ -23,6 +24,7 @@ As Feature Flags permitem:
 ## 🎯 CATEGORIAS DE FEATURES
 
 ### 1️⃣ **Módulos Principais**
+
 ```properties
 app.features.viagem-module=true          # Módulo de viagens
 app.features.parada-module=true          # Módulo de paradas
@@ -32,6 +34,7 @@ app.features.diario-bordo-module=true    # Módulo de diário de bordo
 ```
 
 ### 2️⃣ **Dashboard**
+
 ```properties
 app.features.dashboard=true              # Dashboard principal
 app.features.dashboard-stats=true        # Estatísticas
@@ -40,6 +43,7 @@ app.features.dashboard-map=true          # Mapa no dashboard
 ```
 
 ### 3️⃣ **Rota e Mapas**
+
 ```properties
 app.features.rota-calculation=true       # Cálculo de rota
 app.features.rota-optimization=true      # Otimização de rota
@@ -47,6 +51,7 @@ app.features.external-maps-integration=true  # Integração com mapas
 ```
 
 ### 4️⃣ **Funcionalidades Avançadas**
+
 ```properties
 app.features.reports=true                # Relatórios
 app.features.data-export=true            # Exportação de dados
@@ -56,6 +61,7 @@ app.features.offline-mode=false          # Modo offline
 ```
 
 ### 5️⃣ **Funcionalidades Experimentais**
+
 ```properties
 app.features.beta-features=false         # Features beta
 app.features.ai-features=false           # Inteligência artificial
@@ -85,31 +91,37 @@ if (featureFlagService.isDashboardEnabled() &&
 ### 🌐 **2. Via API REST**
 
 #### **Listar todas as features:**
+
 ```bash
 GET http://localhost:8080/api/features
 ```
 
 #### **Ver status formatado:**
+
 ```bash
 GET http://localhost:8080/api/features/status
 ```
 
 #### **Verificar feature específica:**
+
 ```bash
 GET http://localhost:8080/api/features/viagemModule
 ```
 
 #### **Habilitar feature:**
+
 ```bash
 POST http://localhost:8080/api/features/viagemModule/enable
 ```
 
 #### **Desabilitar feature:**
+
 ```bash
 POST http://localhost:8080/api/features/viagemModule/disable
 ```
 
 #### **Atualizar feature:**
+
 ```bash
 PUT http://localhost:8080/api/features/viagemModule
 Content-Type: application/json
@@ -132,13 +144,14 @@ app.features.nova-feature=false
 ## 📊 MONITORAMENTO
 
 ### **Status das Features**
+
 ```bash
 curl http://localhost:8080/api/features/status
 ```
 
 **Saída:**
-```
-=== STATUS DAS FUNCIONALIDADES ===
+
+``=== STATUS DAS FUNCIONALIDADES ===
 
 --- MÓDULOS PRINCIPAIS ---
 Viagem: ✅
@@ -152,17 +165,19 @@ Dashboard: ✅
 Estatísticas: ✅
 Gráficos: ✅
 Mapa: ✅
-```
+\\```\\\
 
 ## 🎛️ EXEMPLOS PRÁTICOS
 
 ### **Cenário 1: Desabilitar módulo temporariamente**
+
 ```bash
 # Desabilitar abastecimento durante manutenção
 curl -X POST http://localhost:8080/api/features/abastecimentoModule/disable
 ```
 
 ### **Cenário 2: Habilitar feature beta para teste**
+
 ```bash
 # Habilitar features experimentais
 curl -X POST http://localhost:8080/api/features/betaFeatures/enable
@@ -171,12 +186,14 @@ curl -X POST http://localhost:8080/api/features/betaFeatures/enable
 ### **Cenário 3: Configuração por ambiente**
 
 **Desenvolvimento:**
+
 ```properties
 app.features.beta-features=true
 app.features.ai-features=true
 ```
 
 **Produção:**
+
 ```properties
 app.features.beta-features=false
 app.features.ai-features=false
@@ -201,6 +218,7 @@ app.features.ai-features=false
 ## 🚀 DEPLOYMENT
 
 ### **1. Preparação**
+
 ```bash
 # Compilar aplicação
 mvn clean compile
@@ -210,6 +228,7 @@ grep "app.features" src/main/resources/application.properties
 ```
 
 ### **2. Deploy**
+
 ```bash
 # Executar aplicação
 mvn spring-boot:run
@@ -219,6 +238,7 @@ curl http://localhost:8080/api/features/status
 ```
 
 ### **3. Validação**
+
 ```bash
 # Testar endpoint principal
 curl http://localhost:8080/api/features

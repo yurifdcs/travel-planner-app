@@ -1,4 +1,4 @@
-# ✅ SISTEMA DE FEATURE FLAGS CRIADO COM SUCESSO!
+# ✅ SISTEMA DE FEATURE FLAGS CRIADO COM SUCESSO
 
 ## 🎯 **O QUE FOI IMPLEMENTADO**
 
@@ -15,6 +15,7 @@
 ### 🎛️ **Features Disponíveis:**
 
 #### **Módulos Principais:**
+
 - ✅ `viagemModule` - Controle de viagens
 - ✅ `paradaModule` - Controle de paradas  
 - ✅ `abastecimentoModule` - Controle de abastecimento
@@ -22,17 +23,20 @@
 - ✅ `diarioBordoModule` - Controle de diário
 
 #### **Dashboard:**
+
 - ✅ `dashboard` - Dashboard principal
 - ✅ `dashboardStats` - Estatísticas
 - ✅ `dashboardCharts` - Gráficos
 - ✅ `dashboardMap` - Mapa
 
 #### **Rota e Mapas:**
+
 - ✅ `rotaCalculation` - Cálculo de rota
 - ✅ `rotaOptimization` - Otimização
 - ✅ `externalMapsIntegration` - Mapas externos
 
 #### **Avançadas:**
+
 - ✅ `reports` - Relatórios
 - ✅ `dataExport` - Exportação
 - ❌ `dataImport` - Importação (desabilitada)
@@ -40,6 +44,7 @@
 - ❌ `offlineMode` - Modo offline (desabilitada)
 
 #### **Experimentais:**
+
 - ❌ `betaFeatures` - Features beta (desabilitada)
 - ❌ `aiFeatures` - IA/ML (desabilitada)
 - ❌ `externalApiIntegration` - APIs externas (desabilitada)
@@ -47,21 +52,25 @@
 ## 🚀 **COMO USAR**
 
 ### **1. Iniciar a Aplicação:**
+
 ```bash
 mvn spring-boot:run
 ```
 
 ### **2. Ver Status das Features:**
+
 ```bash
 curl http://localhost:8080/api/features/status
 ```
 
 ### **3. Listar Todas as Features:**
+
 ```bash
 curl http://localhost:8080/api/features
 ```
 
 ### **4. Habilitar/Desabilitar Feature:**
+
 ```bash
 # Habilitar
 curl -X POST http://localhost:8080/api/features/betaFeatures/enable
@@ -74,7 +83,7 @@ curl -X POST http://localhost:8080/api/features/viagemModule/disable
 
 Quando a aplicação iniciar, você verá um resumo das features no console:
 
-```
+```\
 ============================================================
 🎛️  TRAVEL PLANNER - FEATURE FLAGS DEMO
 ============================================================
@@ -98,11 +107,13 @@ Mapa: ✅
 ## 🎛️ **CONTROLE GRANULAR**
 
 ### **Exemplo 1: Desabilitar Dashboard durante manutenção**
+
 ```bash
 curl -X POST http://localhost:8080/api/features/dashboard/disable
 ```
 
 ### **Exemplo 2: Habilitar features experimentais**
+
 ```bash
 curl -X POST http://localhost:8080/api/features/betaFeatures/enable
 curl -X POST http://localhost:8080/api/features/aiFeatures/enable
@@ -111,6 +122,7 @@ curl -X POST http://localhost:8080/api/features/aiFeatures/enable
 ### **Exemplo 3: Configurar por ambiente**
 
 **Desenvolvimento (application-dev.properties):**
+
 ```properties
 app.features.beta-features=true
 app.features.ai-features=true
@@ -118,6 +130,7 @@ app.features.data-import=true
 ```
 
 **Produção (application-prod.properties):**
+
 ```properties
 app.features.beta-features=false
 app.features.ai-features=false

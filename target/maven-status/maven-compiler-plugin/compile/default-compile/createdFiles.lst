@@ -1,7 +1,6 @@
 com\travel\entity\ChecklistItem$PrioridadeItem.class
 com\travel\entity\Parada$TipoParada.class
 com\travel\entity\DiarioDeBordo.class
-com\travel\config\FeatureFlagDemo.class
 com\travel\controller\FeatureFlagController.class
 com\travel\entity\Parada.class
 com\travel\entity\DiarioDeBordo$TipoEntrada.class

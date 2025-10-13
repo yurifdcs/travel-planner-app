@@ -21,9 +21,19 @@ public class FeatureFlags {
     private boolean viagemModule = true;
     
     /**
+     * Controla se os testes do módulo de viagens devem ser executados
+     */
+    private boolean viagemModuleTests = true;
+    
+    /**
      * Controla se o módulo de paradas está habilitado
      */
     private boolean paradaModule = true;
+    
+    /**
+     * Controla se os testes do módulo de paradas devem ser executados
+     */
+    private boolean paradaModuleTests = true;
     
     /**
      * Controla se o módulo de abastecimento está habilitado
@@ -31,14 +41,29 @@ public class FeatureFlags {
     private boolean abastecimentoModule = true;
     
     /**
+     * Controla se os testes do módulo de abastecimento devem ser executados
+     */
+    private boolean abastecimentoModuleTests = true;
+    
+    /**
      * Controla se o módulo de checklist está habilitado
      */
     private boolean checklistModule = true;
     
     /**
+     * Controla se os testes do módulo de checklist devem ser executados
+     */
+    private boolean checklistModuleTests = true;
+    
+    /**
      * Controla se o módulo de diário de bordo está habilitado
      */
     private boolean diarioBordoModule = true;
+    
+    /**
+     * Controla se os testes do módulo de diário de bordo devem ser executados
+     */
+    private boolean diarioBordoModuleTests = true;
 
     // ========================================
     // FUNCIONALIDADES DO DASHBOARD
@@ -50,9 +75,19 @@ public class FeatureFlags {
     private boolean dashboard = true;
     
     /**
+     * Controla se os testes do dashboard devem ser executados
+     */
+    private boolean dashboardTests = true;
+    
+    /**
      * Controla se as estatísticas no dashboard estão habilitadas
      */
     private boolean dashboardStats = true;
+    
+    /**
+     * Controla se os testes das estatísticas do dashboard devem ser executados
+     */
+    private boolean dashboardStatsTests = true;
     
     /**
      * Controla se os gráficos no dashboard estão habilitados
@@ -60,9 +95,19 @@ public class FeatureFlags {
     private boolean dashboardCharts = true;
     
     /**
+     * Controla se os testes dos gráficos do dashboard devem ser executados
+     */
+    private boolean dashboardChartsTests = true;
+    
+    /**
      * Controla se o mapa no dashboard está habilitado
      */
     private boolean dashboardMap = true;
+    
+    /**
+     * Controla se os testes do mapa do dashboard devem ser executados
+     */
+    private boolean dashboardMapTests = true;
 
     // ========================================
     // FUNCIONALIDADES DE ROTA
@@ -74,14 +119,29 @@ public class FeatureFlags {
     private boolean rotaCalculation = true;
     
     /**
+     * Controla se os testes de cálculo de rota devem ser executados
+     */
+    private boolean rotaCalculationTests = true;
+    
+    /**
      * Controla se a otimização de rota está habilitada
      */
     private boolean rotaOptimization = true;
     
     /**
+     * Controla se os testes de otimização de rota devem ser executados
+     */
+    private boolean rotaOptimizationTests = true;
+    
+    /**
      * Controla se a integração com mapas externos está habilitada
      */
     private boolean externalMapsIntegration = true;
+    
+    /**
+     * Controla se os testes de integração com mapas externos devem ser executados
+     */
+    private boolean externalMapsIntegrationTests = true;
 
     // ========================================
     // FUNCIONALIDADES AVANÇADAS
@@ -93,9 +153,19 @@ public class FeatureFlags {
     private boolean reports = true;
     
     /**
+     * Controla se os testes de relatórios devem ser executados
+     */
+    private boolean reportsTests = true;
+    
+    /**
      * Controla se exportação de dados está habilitada
      */
     private boolean dataExport = true;
+    
+    /**
+     * Controla se os testes de exportação de dados devem ser executados
+     */
+    private boolean dataExportTests = true;
     
     /**
      * Controla se importação de dados está habilitada
@@ -103,14 +173,29 @@ public class FeatureFlags {
     private boolean dataImport = false;
     
     /**
+     * Controla se os testes de importação de dados devem ser executados
+     */
+    private boolean dataImportTests = false;
+    
+    /**
      * Controla se notificações estão habilitadas
      */
     private boolean notifications = true;
     
     /**
+     * Controla se os testes de notificações devem ser executados
+     */
+    private boolean notificationsTests = true;
+    
+    /**
      * Controla se o modo offline está habilitado
      */
     private boolean offlineMode = false;
+    
+    /**
+     * Controla se os testes do modo offline devem ser executados
+     */
+    private boolean offlineModeTests = false;
 
     // ========================================
     // FUNCIONALIDADES EXPERIMENTAIS
@@ -122,14 +207,29 @@ public class FeatureFlags {
     private boolean betaFeatures = false;
     
     /**
+     * Controla se os testes de funcionalidades beta devem ser executados
+     */
+    private boolean betaFeaturesTests = false;
+    
+    /**
      * Controla se AI/ML features estão habilitadas
      */
     private boolean aiFeatures = false;
     
     /**
+     * Controla se os testes de AI/ML features devem ser executados
+     */
+    private boolean aiFeaturesTests = false;
+    
+    /**
      * Controla se integração com APIs externas está habilitada
      */
     private boolean externalApiIntegration = false;
+    
+    /**
+     * Controla se os testes de integração com APIs externas devem ser executados
+     */
+    private boolean externalApiIntegrationTests = false;
 
     // ========================================
     // GETTERS E SETTERS
@@ -293,5 +393,169 @@ public class FeatureFlags {
 
     public void setExternalApiIntegration(boolean externalApiIntegration) {
         this.externalApiIntegration = externalApiIntegration;
+    }
+
+    // ========================================
+    // GETTERS E SETTERS PARA TESTES
+    // ========================================
+
+    public boolean isViagemModuleTests() {
+        return viagemModuleTests;
+    }
+
+    public void setViagemModuleTests(boolean viagemModuleTests) {
+        this.viagemModuleTests = viagemModuleTests;
+    }
+
+    public boolean isParadaModuleTests() {
+        return paradaModuleTests;
+    }
+
+    public void setParadaModuleTests(boolean paradaModuleTests) {
+        this.paradaModuleTests = paradaModuleTests;
+    }
+
+    public boolean isAbastecimentoModuleTests() {
+        return abastecimentoModuleTests;
+    }
+
+    public void setAbastecimentoModuleTests(boolean abastecimentoModuleTests) {
+        this.abastecimentoModuleTests = abastecimentoModuleTests;
+    }
+
+    public boolean isChecklistModuleTests() {
+        return checklistModuleTests;
+    }
+
+    public void setChecklistModuleTests(boolean checklistModuleTests) {
+        this.checklistModuleTests = checklistModuleTests;
+    }
+
+    public boolean isDiarioBordoModuleTests() {
+        return diarioBordoModuleTests;
+    }
+
+    public void setDiarioBordoModuleTests(boolean diarioBordoModuleTests) {
+        this.diarioBordoModuleTests = diarioBordoModuleTests;
+    }
+
+    public boolean isDashboardTests() {
+        return dashboardTests;
+    }
+
+    public void setDashboardTests(boolean dashboardTests) {
+        this.dashboardTests = dashboardTests;
+    }
+
+    public boolean isDashboardStatsTests() {
+        return dashboardStatsTests;
+    }
+
+    public void setDashboardStatsTests(boolean dashboardStatsTests) {
+        this.dashboardStatsTests = dashboardStatsTests;
+    }
+
+    public boolean isDashboardChartsTests() {
+        return dashboardChartsTests;
+    }
+
+    public void setDashboardChartsTests(boolean dashboardChartsTests) {
+        this.dashboardChartsTests = dashboardChartsTests;
+    }
+
+    public boolean isDashboardMapTests() {
+        return dashboardMapTests;
+    }
+
+    public void setDashboardMapTests(boolean dashboardMapTests) {
+        this.dashboardMapTests = dashboardMapTests;
+    }
+
+    public boolean isRotaCalculationTests() {
+        return rotaCalculationTests;
+    }
+
+    public void setRotaCalculationTests(boolean rotaCalculationTests) {
+        this.rotaCalculationTests = rotaCalculationTests;
+    }
+
+    public boolean isRotaOptimizationTests() {
+        return rotaOptimizationTests;
+    }
+
+    public void setRotaOptimizationTests(boolean rotaOptimizationTests) {
+        this.rotaOptimizationTests = rotaOptimizationTests;
+    }
+
+    public boolean isExternalMapsIntegrationTests() {
+        return externalMapsIntegrationTests;
+    }
+
+    public void setExternalMapsIntegrationTests(boolean externalMapsIntegrationTests) {
+        this.externalMapsIntegrationTests = externalMapsIntegrationTests;
+    }
+
+    public boolean isReportsTests() {
+        return reportsTests;
+    }
+
+    public void setReportsTests(boolean reportsTests) {
+        this.reportsTests = reportsTests;
+    }
+
+    public boolean isDataExportTests() {
+        return dataExportTests;
+    }
+
+    public void setDataExportTests(boolean dataExportTests) {
+        this.dataExportTests = dataExportTests;
+    }
+
+    public boolean isDataImportTests() {
+        return dataImportTests;
+    }
+
+    public void setDataImportTests(boolean dataImportTests) {
+        this.dataImportTests = dataImportTests;
+    }
+
+    public boolean isNotificationsTests() {
+        return notificationsTests;
+    }
+
+    public void setNotificationsTests(boolean notificationsTests) {
+        this.notificationsTests = notificationsTests;
+    }
+
+    public boolean isOfflineModeTests() {
+        return offlineModeTests;
+    }
+
+    public void setOfflineModeTests(boolean offlineModeTests) {
+        this.offlineModeTests = offlineModeTests;
+    }
+
+    public boolean isBetaFeaturesTests() {
+        return betaFeaturesTests;
+    }
+
+    public void setBetaFeaturesTests(boolean betaFeaturesTests) {
+        this.betaFeaturesTests = betaFeaturesTests;
+    }
+
+    public boolean isAiFeaturesTests() {
+        return aiFeaturesTests;
+    }
+
+    public void setAiFeaturesTests(boolean aiFeaturesTests) {
+        this.aiFeaturesTests = aiFeaturesTests;
+    }
+
+    public boolean isExternalApiIntegrationTests() {
+        return externalApiIntegrationTests;
+    }
+
+    public void setExternalApiIntegrationTests(boolean externalApiIntegrationTests) {
+        this.externalApiIntegrationTests = externalApiIntegrationTests;
     }
 }

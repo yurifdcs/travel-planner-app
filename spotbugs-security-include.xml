@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+    <!-- Incluir verificações de segurança -->
+    <Match>
+        <Bug category="SECURITY"/>
+    </Match>
+    
+    <!-- Incluir verificações de injeção SQL -->
+    <Match>
+        <Bug type="SQL_INJECTION"/>
+    </Match>
+    
+    <!-- Incluir verificações de XSS -->
+    <Match>
+        <Bug type="XSS_REQUEST_PARAMETER_TO_SEND_ERROR"/>
+        <Bug type="XSS_REQUEST_PARAMETER_TO_JSP_WRITER"/>
+    </Match>
+    
+    <!-- Incluir verificações de autenticação -->
+    <Match>
+        <Bug type="WEAK_TRUST_MANAGER"/>
+        <Bug type="WEAK_HOSTNAME_VERIFIER"/>
+    </Match>
+    
+    <!-- Incluir verificações de criptografia -->
+    <Match>
+        <Bug type="CIPHER_INTEGRITY"/>
+        <Bug type="ECB_MODE"/>
+        <Bug type="STATIC_IV"/>
+    </Match>
+</FindBugsFilter>
