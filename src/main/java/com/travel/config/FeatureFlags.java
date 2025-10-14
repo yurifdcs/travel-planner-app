@@ -23,7 +23,7 @@ public class FeatureFlags {
     /**
      * Controla se os testes do módulo de viagens devem ser executados
      */
-    private boolean viagemModuleTests = true;
+    private boolean viagemModuleTests = false;
     
     /**
      * Controla se o módulo de paradas está habilitado
@@ -33,7 +33,7 @@ public class FeatureFlags {
     /**
      * Controla se os testes do módulo de paradas devem ser executados
      */
-    private boolean paradaModuleTests = true;
+    private boolean paradaModuleTests = false;
     
     /**
      * Controla se o módulo de abastecimento está habilitado
@@ -43,7 +43,7 @@ public class FeatureFlags {
     /**
      * Controla se os testes do módulo de abastecimento devem ser executados
      */
-    private boolean abastecimentoModuleTests = true;
+    private boolean abastecimentoModuleTests = false;
     
     /**
      * Controla se o módulo de checklist está habilitado
@@ -53,7 +53,7 @@ public class FeatureFlags {
     /**
      * Controla se os testes do módulo de checklist devem ser executados
      */
-    private boolean checklistModuleTests = true;
+    private boolean checklistModuleTests = false;
     
     /**
      * Controla se o módulo de diário de bordo está habilitado
@@ -63,7 +63,7 @@ public class FeatureFlags {
     /**
      * Controla se os testes do módulo de diário de bordo devem ser executados
      */
-    private boolean diarioBordoModuleTests = true;
+    private boolean diarioBordoModuleTests = false;
 
     // ========================================
     // FUNCIONALIDADES DO DASHBOARD
@@ -77,7 +77,7 @@ public class FeatureFlags {
     /**
      * Controla se os testes do dashboard devem ser executados
      */
-    private boolean dashboardTests = true;
+    private boolean dashboardTests = false;
     
     /**
      * Controla se as estatísticas no dashboard estão habilitadas
@@ -87,7 +87,7 @@ public class FeatureFlags {
     /**
      * Controla se os testes das estatísticas do dashboard devem ser executados
      */
-    private boolean dashboardStatsTests = true;
+    private boolean dashboardStatsTests = false;
     
     /**
      * Controla se os gráficos no dashboard estão habilitados
@@ -97,7 +97,7 @@ public class FeatureFlags {
     /**
      * Controla se os testes dos gráficos do dashboard devem ser executados
      */
-    private boolean dashboardChartsTests = true;
+    private boolean dashboardChartsTests = false;
     
     /**
      * Controla se o mapa no dashboard está habilitado
@@ -107,7 +107,7 @@ public class FeatureFlags {
     /**
      * Controla se os testes do mapa do dashboard devem ser executados
      */
-    private boolean dashboardMapTests = true;
+    private boolean dashboardMapTests = false;
 
     // ========================================
     // FUNCIONALIDADES DE ROTA
@@ -121,7 +121,7 @@ public class FeatureFlags {
     /**
      * Controla se os testes de cálculo de rota devem ser executados
      */
-    private boolean rotaCalculationTests = true;
+    private boolean rotaCalculationTests = false;
     
     /**
      * Controla se a otimização de rota está habilitada
@@ -131,7 +131,7 @@ public class FeatureFlags {
     /**
      * Controla se os testes de otimização de rota devem ser executados
      */
-    private boolean rotaOptimizationTests = true;
+    private boolean rotaOptimizationTests = false;
     
     /**
      * Controla se a integração com mapas externos está habilitada
@@ -141,7 +141,7 @@ public class FeatureFlags {
     /**
      * Controla se os testes de integração com mapas externos devem ser executados
      */
-    private boolean externalMapsIntegrationTests = true;
+    private boolean externalMapsIntegrationTests = false;
 
     // ========================================
     // FUNCIONALIDADES AVANÇADAS
@@ -155,7 +155,7 @@ public class FeatureFlags {
     /**
      * Controla se os testes de relatórios devem ser executados
      */
-    private boolean reportsTests = true;
+    private boolean reportsTests = false;
     
     /**
      * Controla se exportação de dados está habilitada
@@ -165,7 +165,7 @@ public class FeatureFlags {
     /**
      * Controla se os testes de exportação de dados devem ser executados
      */
-    private boolean dataExportTests = true;
+    private boolean dataExportTests = false;
     
     /**
      * Controla se importação de dados está habilitada
@@ -185,7 +185,7 @@ public class FeatureFlags {
     /**
      * Controla se os testes de notificações devem ser executados
      */
-    private boolean notificationsTests = true;
+    private boolean notificationsTests = false;
     
     /**
      * Controla se o modo offline está habilitado

@@ -32,6 +32,9 @@ public class WebController {
     @Autowired
     private FeatureFlagService featureFlagService;
     
+    @Autowired
+    private MenuDeFuncionalidadesService menuService;
+    
     // Página inicial (Dashboard)
     @GetMapping("/")
     public String dashboard(Model model) {
@@ -190,5 +193,16 @@ public class WebController {
     public String listarViagens(Model model) {
         model.addAttribute("viagens", viagemService.listarTodas());
         return "viagens";
+    }
+    
+    // Página do Menu Dinâmico
+    @GetMapping("/menu-dinamico")
+    public String menuDinamico(Model model) {
+        // Adicionar informações do menu para o template
+        model.addAttribute("totalFuncionalidades", menuService.getTotalEnabledFeatures());
+        model.addAttribute("hasAnyFeature", menuService.hasAnyFeatureEnabled());
+        model.addAttribute("resumoFuncionalidades", menuService.generateFeatureSummary());
+        
+        return "menu-dinamico";
     }
 }
