@@ -30,7 +30,8 @@ public interface ChecklistItemRepository extends JpaRepository<ChecklistItem, Lo
     @Query("SELECT COUNT(c) FROM ChecklistItem c WHERE c.viagem.id = :viagemId")
     long countTotal(@Param("viagemId") Long viagemId);
     
-    @Query("SELECT (COUNT(c) * 100.0 / (SELECT COUNT(ci) FROM ChecklistItem ci WHERE ci.viagem.id = :viagemId)) " +
+    @Query("SELECT CASE WHEN (SELECT COUNT(ci) FROM ChecklistItem ci WHERE ci.viagem.id = :viagemId) = 0 THEN 0.0 " +
+           "ELSE (COUNT(c) * 100.0 / (SELECT COUNT(ci) FROM ChecklistItem ci WHERE ci.viagem.id = :viagemId)) END " +
            "FROM ChecklistItem c WHERE c.viagem.id = :viagemId AND c.concluido = true")
     Double calcularPercentualConcluido(@Param("viagemId") Long viagemId);
 }

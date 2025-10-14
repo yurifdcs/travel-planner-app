@@ -82,7 +82,14 @@ public class ChecklistService {
     }
     
     public Double calcularPercentualConcluido(Long viagemId) {
-        return checklistRepository.calcularPercentualConcluido(viagemId);
+        // Verificar se existem itens para a viagem
+        long totalItens = contarTotal(viagemId);
+        if (totalItens == 0) {
+            return 0.0; // Retorna 0% se não há itens
+        }
+        
+        Double percentual = checklistRepository.calcularPercentualConcluido(viagemId);
+        return percentual != null ? percentual : 0.0;
     }
     
     public void criarChecklistPadrao(Long viagemId) {

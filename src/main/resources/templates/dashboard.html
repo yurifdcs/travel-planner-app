@@ -164,6 +164,13 @@
                             </h4>
                         </div>
                         <div class="card-body">
+                            <!-- Mensagem de Erro -->
+                            <div th:if="${erro}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                                <i class="bi bi-exclamation-triangle-fill"></i>
+                                <strong>Erro:</strong> <span th:text="${erro}">Mensagem de erro</span>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            
                             <form th:action="@{/calcular-rota}" method="post" th:object="${novaViagem}">
                                 <div class="row">
                                     <div class="col-md-6 mb-3">

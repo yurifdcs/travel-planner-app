@@ -8,6 +8,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -43,28 +44,8 @@ public class WebController {
             return "redirect:/viagens";
         }
         
-        // Estatísticas para o dashboard (se habilitadas)
-        if (featureFlagService.isDashboardStatsEnabled()) {
-            List<Viagem> viagensRecentes = viagemService.listarPorStatus(StatusViagem.PLANEJAMENTO);
-            long viagensEmAndamento = viagemService.contarPorStatus(StatusViagem.EM_ANDAMENTO);
-            long viagensConcluidas = viagemService.contarPorStatus(StatusViagem.CONCLUIDA);
-            Double custoTotal = viagemService.calcularCustoTotalViagensCompletas();
-            
-            model.addAttribute("viagensRecentes", viagensRecentes);
-            model.addAttribute("viagensEmAndamento", viagensEmAndamento);
-            model.addAttribute("viagensConcluidas", viagensConcluidas);
-            model.addAttribute("custoTotal", custoTotal != null ? custoTotal : 0.0);
-        }
-        
-        // Adicionar flags para o template
-        model.addAttribute("showStats", featureFlagService.isDashboardStatsEnabled());
-        model.addAttribute("showCharts", featureFlagService.isDashboardChartsEnabled());
-        model.addAttribute("showMap", featureFlagService.isDashboardMapEnabled());
-        
-        // Formulário para nova viagem (se módulo de viagem estiver habilitado)
-        if (featureFlagService.isViagemEnabled()) {
-            model.addAttribute("novaViagem", new Viagem());
-        }
+        // Preparar todos os atributos necessários
+        prepararAtributosDashboard(model);
         
         return "dashboard";
     }
@@ -73,16 +54,39 @@ public class WebController {
     @PostMapping("/calcular-rota")
     public String calcularRota(@ModelAttribute Viagem viagem, Model model) {
         try {
+            // Validar dados de entrada
+            if (viagem.getOrigem() == null || viagem.getOrigem().trim().isEmpty()) {
+                throw new IllegalArgumentException("Origem é obrigatória");
+            }
+            if (viagem.getDestino() == null || viagem.getDestino().trim().isEmpty()) {
+                throw new IllegalArgumentException("Destino é obrigatório");
+            }
+            if (viagem.getConsumoMedio() == null || viagem.getConsumoMedio() <= 0) {
+                throw new IllegalArgumentException("Consumo médio deve ser maior que zero");
+            }
+            if (viagem.getPrecoCombustivel() == null || viagem.getPrecoCombustivel() <= 0) {
+                throw new IllegalArgumentException("Preço do combustível deve ser maior que zero");
+            }
+            
+            System.out.println("Criando viagem: " + viagem.getOrigem() + " -> " + viagem.getDestino());
+            
             Viagem viagemCriada = viagemService.criarViagem(
-                viagem.getOrigem(), 
-                viagem.getDestino(), 
+                viagem.getOrigem().trim(), 
+                viagem.getDestino().trim(), 
                 viagem.getConsumoMedio(), 
                 viagem.getPrecoCombustivel()
             );
             
+            System.out.println("Viagem criada com ID: " + viagemCriada.getId());
+            
             return "redirect:/viagem/" + viagemCriada.getId() + "/rota";
         } catch (Exception e) {
+            System.err.println("Erro ao calcular rota: " + e.getMessage());
+            e.printStackTrace();
+            
             model.addAttribute("erro", "Erro ao calcular rota: " + e.getMessage());
+            // Preparar atributos necessários para o dashboard
+            prepararAtributosDashboard(model);
             return "dashboard";
         }
     }
@@ -131,6 +135,13 @@ public class WebController {
         if (viagemOpt.isPresent()) {
             Viagem viagem = viagemOpt.get();
             model.addAttribute("viagem", viagem);
+            
+            // Verificar se a viagem tem itens de checklist, se não criar automaticamente
+            long totalItens = checklistService.contarTotal(id);
+            if (totalItens == 0) {
+                checklistService.criarChecklistPadrao(id);
+            }
+            
             model.addAttribute("checklist", checklistService.listarPorViagem(id));
             
             Double percentualConcluido = checklistService.calcularPercentualConcluido(id);
@@ -204,5 +215,38 @@ public class WebController {
         model.addAttribute("resumoFuncionalidades", menuService.generateFeatureSummary());
         
         return "menu-dinamico";
+    }
+    
+    // Método auxiliar para preparar atributos do dashboard
+    private void prepararAtributosDashboard(Model model) {
+        // Sempre inicializar os atributos básicos
+        List<Viagem> viagensRecentes = new ArrayList<>();
+        long viagensEmAndamento = 0;
+        long viagensConcluidas = 0;
+        Double custoTotal = 0.0;
+        
+        // Estatísticas para o dashboard (se habilitadas)
+        if (featureFlagService.isDashboardStatsEnabled()) {
+            viagensRecentes = viagemService.listarPorStatus(StatusViagem.PLANEJAMENTO);
+            viagensEmAndamento = viagemService.contarPorStatus(StatusViagem.EM_ANDAMENTO);
+            viagensConcluidas = viagemService.contarPorStatus(StatusViagem.CONCLUIDA);
+            custoTotal = viagemService.calcularCustoTotalViagensCompletas();
+        }
+        
+        // Sempre adicionar os atributos (mesmo que vazios)
+        model.addAttribute("viagensRecentes", viagensRecentes != null ? viagensRecentes : new ArrayList<>());
+        model.addAttribute("viagensEmAndamento", viagensEmAndamento);
+        model.addAttribute("viagensConcluidas", viagensConcluidas);
+        model.addAttribute("custoTotal", custoTotal != null ? custoTotal : 0.0);
+        
+        // Adicionar flags para o template
+        model.addAttribute("showStats", featureFlagService.isDashboardStatsEnabled());
+        model.addAttribute("showCharts", featureFlagService.isDashboardChartsEnabled());
+        model.addAttribute("showMap", featureFlagService.isDashboardMapEnabled());
+        
+        // Formulário para nova viagem (se módulo de viagem estiver habilitado)
+        if (featureFlagService.isViagemEnabled()) {
+            model.addAttribute("novaViagem", new Viagem());
+        }
     }
 }
